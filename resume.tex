@@ -21,38 +21,65 @@
 \raggedbottom
 \raggedright
 
+% Section spacing
 \titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+  \vspace{-3pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-3pt}]
 
-\pdfgentounicode=1
-
+% Resume bullet
 \newcommand{\resumeItem}[1]{
   \item\small{
-    {#1 \vspace{-2pt}}
+    {#1}
   }
 }
 
+% Company / organization heading
 \newcommand{\resumeOrganization}[2]{
-  \vspace{-2pt}\item
+  \vspace{1mm}\item
   \textbf{#1}\hfill #2\\[-1pt]
 }
 
+% Role / date line
 \newcommand{\resumeRole}[2]{
-  \textit{\small #1}\hfill\textit{\small #2}\\[-4pt]
+  \textit{\small #1}\hfill\textit{\small #2}\\[-2pt]
 }
 
+% Project heading
 \newcommand{\resumeProjectHeading}[2]{
-  \vspace{-2pt}\item
-  \small #1\hfill #2\\[-4pt]
+  \vspace{1mm}\item
+  \small #1\hfill #2\\[-2pt]
 }
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.22in, topsep=2pt, itemsep=0pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+% Main heading lists
+\newcommand{\resumeSubHeadingListStart}{
+  \begin{itemize}[
+    leftmargin=0.15in,
+    label={},
+    itemsep=0pt,
+    topsep=2pt
+  ]
+}
+
+\newcommand{\resumeSubHeadingListEnd}{
+  \end{itemize}
+}
+
+% Bullet lists
+\newcommand{\resumeItemListStart}{
+  \begin{itemize}[
+    leftmargin=0.27in,
+    topsep=4pt,
+    itemsep=2pt,
+    parsep=0pt,
+    partopsep=0pt
+  ]
+}
+
+\newcommand{\resumeItemListEnd}{
+  \end{itemize}\vspace{-1pt}
+}
 
 \begin{document}
 
@@ -70,9 +97,6 @@
 {\href{https://www.uottawa.ca/en}{University of Ottawa}}{Ottawa, ON}
 \resumeRole
 {Bachelor of Applied Science (BASc) in Software Engineering, Co-op}{Expected December 2026}
-\resumeItemListStart
-\resumeItem{\textbf{CGPA}: 3.7/4.0 \textbar{} \textbf{Honours \& Awards}: Dean's Honour List; WaffleHacks 2023 Winner}
-\resumeItemListEnd
 \resumeSubHeadingListEnd
 
 
@@ -81,27 +105,23 @@
 \resumeOrganization
 {\href{https://www.rossvideo.com}{Ross Video}}{Ottawa, ON}
 \resumeRole
-{Software Developer, Robotics (Co-op)}{May 2026--August 2026}
+{Software Developer, Robotics (Co-op)}{May 2025 $-$ Aug 2026}
 \resumeItemListStart
-\resumeItem{Cut deployment setup by \textbf{6+ hours} by replacing manual XML layout edits with a React, TypeScript, and PixiJS 2D editor supporting translation, resizing, rotation, vertex editing, grid snapping, copy/paste, and robot drag-and-drop.}
-\resumeItem{Kept collaborative edits \textbf{responsive without sacrificing server consistency} by implementing optimistic WebSocket JSON Patch updates with automatic rollback, session takeover, and editor error recovery.}
-\resumeItem{Drove the \textbf{full-stack migration of Studio editing} from legacy REST screens to a WebSocket resource platform, unifying 5 workflows under multi-user drafts, validation, publishing, and MariaDB persistence.}
+\resumeItem{\textbf{Built a unified web platform for deploying and operating robotic camera systems}, consolidating legacy configuration, mapping, and control workflows into a single application for live production.}
+\resumeItem{\textbf{Cut new-studio configuration from 6 hours to 20 minutes} by implementing full-stack workflows for robots, routers, control stations, studios, shows, and hardware assignments.}
+\resumeItem{Developed a \textbf{2D studio editor} combining floor-plan authoring, LiDAR and legacy-map import, live robot-position visualization, and map upload for robot localization and collision avoidance.}
+\resumeItem{Implemented the editor's \textbf{geometry engine and interaction model} for precise translation, rotation, scaling, reshaping, and duplication of complex polygons and studio layouts.}
+\resumeItem{Designed an \textbf{optimistic update and rollback system} adopted across the editor, keeping interactions responsive while synchronizing changes with the server and recovering cleanly from failed updates.}
 \resumeItemListEnd
-\resumeRole
-{Software Developer, Robotics (Co-op)}{May 2025--August 2025}
-\resumeItemListStart
-\resumeItem{Made schema migrations and type-safe SQL generation \textbf{reproducible against the production MariaDB engine}, replacing Liquibase with versioned Flyway scripts and packaging containerized setup in a reusable Gradle plugin.}
-\resumeItem{Improved configuration reliability across \textbf{4 product domains}---robots, routers, stations, and services---by adding server-side validation, field-level error reporting, and integration tests for duplicate IPs and missing data.}
-\resumeItem{Delivered full-stack Studio and Show management for robot assignment, ordering, and visual identity, adding live cross-session updates to \textbf{prevent stale views during concurrent configuration}.}
-\resumeItemListEnd
+
 \resumeOrganization
 {\href{https://ised-isde.canada.ca/site/ised/en}{Innovation, Science and Economic Development Canada (ISED)}}{Ottawa, ON}
 \resumeRole
-{Software and Operations Officer (Co-op)}{September 2024--December 2024; May 2023--August 2023}
+{Software and Operations Officer (Co-op)}{May 2023 $-$ December 2024}
 \resumeItemListStart
-\resumeItem{Cut manual QA effort by \textbf{40\%} while raising Salesforce regression test coverage to \textbf{85\%} with Apex unit tests.}
-\resumeItem{Saved \textbf{2--3 hours of manual work} and reduced user-error risk by automgitating repeatable data validation and reporting workflows with VBA and SQL across multiple departments.}
-\resumeItem{Reached \textbf{up to 5,000 engineers} with program updates by building an automated Salesforce notification workflow.}
+\resumeItem{\textbf{Saved 3 hours per officer each week} on the Universal Broadband Fund by automating project reporting and document generation previously completed manually in Excel.}
+\resumeItem{Automated KPI monitoring for \textbf{up to 5,000 engineers} with scheduled Salesforce workflows that flagged incomplete or delayed deliverables and routed follow-up to responsible stakeholders.}
+\resumeItem{Raised Apex regression \textbf{test coverage to 85\%} and integrated the suite into CI/CD and pre-release validation, strengthening release confidence for the program's Salesforce platform.}
 \resumeItemListEnd
 \resumeSubHeadingListEnd
 
