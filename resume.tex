@@ -127,31 +127,47 @@
 
 \section{Projects}
 \resumeSubHeadingListStart
+
 \resumeProjectHeading
-{\textbf{\href{https://github.com/bingosuite/bingo}{BinGo}} \textbar{} \emph{Go, TypeScript, Systems Programming, DAP, WebSockets}}{2026}
+{\textbf{\href{https://github.com/bingosuite/bingo}{BinGo}} \textbar{}
+  \emph{Go, Systems Programming, ptrace, Mach, DWARF, DAP}}{2026}
 \resumeItemListStart
-\resumeItem{Built a \textbf{cross-platform visual concurrency debugger} that makes Go runtime behavior observable through execution control and live views of goroutine lifecycles, stacks, variables, and source locations in VS Code.}
-\resumeItem{Implemented \textbf{2 native debugger backends} for Linux/amd64 and macOS/arm64 using ptrace, Mach exception ports, architecture-specific breakpoints, and DWARF data, enabling stepping, stack unwinding, and runtime inspection.}
-\resumeItem{Unified the debugger engine, session-based WebSocket server, and DAP adapter around shared sessions, allowing IDE, terminal, and automation clients to \textbf{control and observe the same program concurrently}.}
+\resumeItem{
+  Built the \textbf{native debugging engine for a cross-platform Go concurrency debugger} with live goroutine observability, implementing Linux/amd64 and macOS/arm64 backends without relying on Delve.
+}
+\resumeItem{
+  Implemented \textbf{process launch, attach, kill, and detach} alongside software-breakpoint step-over, signal forwarding, and parked-thread handling using Linux \texttt{ptrace} and macOS Mach exception ports.
+}
+\resumeItem{
+  Solved Linux \texttt{ptrace} \textbf{thread-ownership constraints} by designing a wait broker that routes debugger events to tracee-owning OS threads and safely coordinates group stops, stepping, and teardown.
+}
+\resumeItem{
+  Developed \textbf{native end-to-end debugger test suites} covering process lifecycle, breakpoints, stepping, signals, attach/detach, and failure recovery across Linux and macOS.
+}
 \resumeItemListEnd
+
 \resumeProjectHeading
 {\textbf{\href{https://github.com/Egzavyer/QuickCV}{QuickCV}} \textbar{} \emph{Python, PyTorch, YOLOv8, OpenVINO, ONNX, OpenCV}}{2026}
 \resumeItemListStart
-\resumeItem{Fine-tuned YOLOv8 on a 4-class KITTI-derived dataset (7,481 images; 35,950 objects), achieving \textbf{0.946 mAP@0.5} on 1,497 validation images, including 0.983 Car and 0.982 Truck AP.}
-\resumeItem{Engineered a confidence-gated YOLOv8n-to-YOLOv8m cascade with class-aware relabeling, escalating \textbf{32.1\%} of INT8 detections and averaging a \textbf{+0.27 confidence gain} across 108 stage-two crop detections.}
-\resumeItem{Implemented ONNX/OpenVINO export and CPU benchmarking; INT8 cut \textbf{combined model size 74.0\%} (116.0 to 30.2 MB), \textbf{wall time 47.5\%} (22.08 to 11.59 s/100 images), and \textbf{stage-two latency 57.0\%} (98.36 to 42.28 ms/crop).}
+\resumeItem{
+  Built an \textbf{autonomous-driving object detection pipeline} by fine-tuning YOLOv8 on a 4-class KITTI-derived dataset, achieving \textbf{0.946 mAP@0.5} across vehicles, pedestrians, and cyclists.
+}
+\resumeItem{
+  Improved uncertain detections by engineering a \textbf{confidence-gated two-stage inference pipeline} that selectively escalates predictions to a larger model and applies class-aware relabeling only when confidence meaningfully improves.
+}
+\resumeItem{
+  Made the pipeline practical for \textbf{CPU-only deployment} by exporting models through ONNX/OpenVINO and applying INT8 quantization, cutting end-to-end inference time by \textbf{47.5\%} while substantially reducing model size.
+}
 \resumeItemListEnd
 \resumeSubHeadingListEnd
 
 \section{Technical Skills}
+
 \begin{itemize}[leftmargin=0.15in, label={}]
   \small{\item{
-          \textbf{Programming Languages}: Java, Python, TypeScript, Go, C++, C, SQL \textbar{} \textbf{Spoken}: Native English and French \\
-          \textbf{Core}: Data Structures \& Algorithms, Object-Oriented Design, Concurrency, Debugging, Systems Programming \\
-          \textbf{Frameworks \& Libraries}: React, Spring Boot, PyTorch \\
-          \textbf{Databases \& APIs}: PostgreSQL, MariaDB, REST APIs, WebSockets, OpenAPI \\
-          \textbf{Testing}: Unit Testing, Integration Testing, JUnit, pytest, Testcontainers \\
-          \textbf{Tools \& Platforms}: Git, Linux, Docker, Gradle, CMake, Flyway, GitHub Actions, Jenkins, CI/CD \\
+          \textbf{Languages}: Go, Python, TypeScript, Java, C++, C, SQL \\
+          \textbf{Frameworks/Libraries}: React, Spring Boot, PyTorch, OpenCV \\
+          \textbf{Tools/Technologies}: Linux, Docker, PostgreSQL, WebSockets, gRPC, Protobuf
         }}
 \end{itemize}
 
